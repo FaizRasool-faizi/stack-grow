@@ -15,7 +15,7 @@ interface CourseProps {
 const CourseCard = ({ name, details, image, slug }: CourseProps) => {
   const handleEnroll = () => {
     const message = encodeURIComponent(`Hi, I want to enroll in ${name} Course`);
-    window.open(`https://wa.me/YOUR_PHONE_NUMBER?text=${message}`, "_blank");
+    window.open(`https://wa.me/03174804970?text=${message}`, "_blank");
   };
 
   return (
