@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { BriefcaseBusiness, Award, Users, Layers } from 'lucide-react';
 
 const LearningOutcome = () => {
+  // Container variants for staggered animation
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -14,6 +15,7 @@ const LearningOutcome = () => {
     },
   };
 
+  // Item variants with "as const" to fix TypeScript Type Error
   const itemVariants = {
     hidden: { opacity: 0, scale: 0.95, y: 20 },
     visible: {
@@ -21,7 +23,7 @@ const LearningOutcome = () => {
       scale: 1,
       y: 0,
       transition: {
-        type: "spring",
+        type: "spring" as const, // Fix: Explicitly casting as const
         stiffness: 100,
         damping: 15
       }
@@ -30,13 +32,14 @@ const LearningOutcome = () => {
 
   const hoverEffect = {
     scale: 1.05,
-    transition: { type: "spring", stiffness: 300, damping: 20 }
+    transition: { type: "spring" as const, stiffness: 300, damping: 20 }
   };
 
   return (
     <section className="py-32 bg-white relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         
+        {/* Section Header */}
         <div className="mb-20 text-center md:text-left">
           <motion.h4 
             initial={{ opacity: 0, y: 20 }}
@@ -58,6 +61,7 @@ const LearningOutcome = () => {
           </motion.h2>
         </div>
 
+        {/* Bento Grid Layout */}
         <motion.div 
           variants={containerVariants}
           initial="hidden"
@@ -86,11 +90,11 @@ const LearningOutcome = () => {
              </div>
           </motion.div>
 
-          {/* Card 2: Industry Tech Stack (Medium - Horizontal) */}
+          {/* Card 2: Industry Tech Stack (Medium) */}
           <motion.div 
             variants={itemVariants}
             whileHover={hoverEffect}
-            className="lg:col-span-2 lg:row-span-1 bg-gradient-to-br from-brand-sea to-blue-500 rounded-[32px] p-8 md:p-10 flex flex-col justify-center overflow-hidden relative shadow-xl shadow-brand-sea/20 min-h-[250px] lg:min-h-full origin-bottom"
+            className="lg:col-span-2 lg:row-span-1 bg-gradient-to-br from-brand-sea to-blue-500 rounded-[32px] p-8 md:p-10 flex flex-col justify-center overflow-hidden relative shadow-xl shadow-brand-sea/20 min-h-[250px] lg:min-h-full origin-bottom group"
           >
              <div className="absolute -right-8 -bottom-16 opacity-20 group-hover:scale-110 transition-transform duration-500 pointer-events-none">
                 <Layers className="w-56 h-56 text-white" />
@@ -102,7 +106,7 @@ const LearningOutcome = () => {
                  </div>
                  <h3 className="text-3xl font-black text-white mb-3">Industry-relevant Tech</h3>
                  <p className="text-white/90 font-medium md:max-w-sm">
-                   Master the modern tech stack that top companies are actually hiring for right now. No outdated technologies.
+                    Master the modern tech stack that top companies are actually hiring for right now. No outdated technologies.
                  </p>
              </div>
           </motion.div>
